@@ -137,6 +137,18 @@ if reco_args.calorimeterIntegrationTimeWindow == "10ns":
         "MaxHCalHitHadronicEnergy": 10000000.0,
     }
 
+    if reco_args.pandoraSettings == "tuned":
+        # Tuned on Z -> uds events at 91.2 GeV, together with the algorithm parameters in PandoraSettingsTuned.xml
+        MyDDMarlinPandoraParameters |= {
+            "PandoraSettingsXmlFile": f"{dir_path}/../PandoraSettingsCLD/PandoraSettingsTuned.xml",
+            "ECalToMipCalibration": 179.759,
+            "ECalMipThreshold": 0.36239,
+            "ECalToEMGeVCalibration": 0.993308,
+            "ECalToHadGeVCalibrationBarrel": 1.16104,
+            "ECalToHadGeVCalibrationEndCap": 1.16104,
+            "HCalToHadGeVCalibration": 0.973553,
+        }
+
 elif reco_args.calorimeterIntegrationTimeWindow == "400ns":
 
     MyDDMarlinPandoraParameters |= {
