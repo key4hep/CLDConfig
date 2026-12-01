@@ -42,6 +42,7 @@ tracking_group = parser_group.add_mutually_exclusive_group()
 tracking_group.add_argument("--conformalTracking", action="store_true", default=True, help="Use conformal tracking pattern recognition")
 tracking_group.add_argument("--truthTracking", action="store_true", default=False, help="Cheat tracking pattern recognition")
 parser_group.add_argument("--calorimeterIntegrationTimeWindow", help="Calorimeter integration time window", default="10ns", choices=("10ns", "400ns"))
+parser_group.add_argument("--pandoraSettings", help="Pandora settings: the default ones or the tuned ones (10ns calorimeter integration time window only)", default="default", choices=("default", "tuned"))
 # "Skip" removes the overlay processor completely. This is used to create the wrapped reference for the
 # native EDM4hep reconstruction, which does not run the overlay, so that both outputs can be compared
 parser_group.add_argument("--overlay", help="Background overlay to use, 'Skip' does not run the overlay processor (nor the RecoMCTruthLink that depends on it)", default="False", choices=("False", "91GeV", "365GeV", "Skip"))
@@ -51,6 +52,8 @@ reco_args = parser.parse_known_args()[0]
 
 if reco_args.native and reco_args.outputMode == "LCIO":
     parser.error("LCIO output is not supported with --native")
+if reco_args.pandoraSettings == "tuned" and reco_args.calorimeterIntegrationTimeWindow != "10ns":
+    parser.error("--pandoraSettings tuned is only available with --calorimeterIntegrationTimeWindow 10ns")
 
 # Decide here which stages run, such that the sequence below only needs to check a single flag.
 # Stages without a native implementation (yet) only run in the wrapped Marlin flow
