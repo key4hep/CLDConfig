@@ -116,6 +116,8 @@ if(EXISTS ${MLPF_MODEL_DIR})
            COMMAND k4run --particleFlow=Both --MLPFModelDir=${MLPF_MODEL_DIR} --inputFiles=test.edm4hep.root --outputBasename=mlpf_and_pandora_test_edm4hep CLDReconstruction.py --compactFile=${DETECTOR}
   )
   set_property(TEST mlpf_and_pandora APPEND PROPERTY DEPENDS ddsim_edm4hep)
+else()
+  message(WARNING "${MLPF_MODEL_DIR} not found (is /cvmfs/fcc.cern.ch mounted?), the MLPF tests (mlpf, mlpf_and_pandora) are disabled")
 endif()
 
 add_test(NAME tracking_digi_only
